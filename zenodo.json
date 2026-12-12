@@ -1,0 +1,30 @@
+{
+  "title": "FRIDA Common Dictionary (D2.1) - SKOS vocabulary",
+  "upload_type": "dataset",
+  "description": "Common dictionary of the Horizon MSCA project FRIDA (Fostering Rights and Agency with Girls and Women with Disabilities from Culturally Minoritised Groups), deliverable D2.1, as a SKOS vocabulary (Turtle) with JSON-LD, JSON and CSV exports. Entries follow the ISO 10241-1 layout and are grouped in 14 thematic sections.",
+  "creators": [
+    {
+      "name": "FRIDA project consortium"
+    }
+  ],
+  "keywords": [
+    "FRIDA",
+    "disability",
+    "gender",
+    "human rights",
+    "terminology",
+    "SKOS",
+    "ISO 10241-1"
+  ],
+  "language": "eng",
+  "grants": [
+    {
+      "id": "10.13039/501100000780::101234780"
+    }
+  ],
+  "communities": [
+    {
+      "identifier": "frida"
+    }
+  ]
+}
