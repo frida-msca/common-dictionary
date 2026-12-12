@@ -4,7 +4,7 @@
 # Arial is not free to redistribute, so the site uses Arimo (SIL Open Font License), metrically compatible with Arial.
 # see https://github.com/nextapps-de/flexsearch#tokenizer-prefix-search for options
 tokenizer: "full" # strict, forward, reverse, full
-custom_domain: "https://m-lancini.github.io/frida-vocab/" # concept URIs start with this; pages are built under it
+custom_domain: "https://https://frida-msca.github.io/common-dictionary/" # concept URIs start with this; pages are built under it
 fail_on_validation: false
 searchableAttributes:
   - "prefLabel" # you should not delete this one
