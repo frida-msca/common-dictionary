@@ -1,7 +1,10 @@
 # FRIDA Common Dictionary - SkoHub Vocabs configuration (based on the skohub-pages default)
-# Colours, logo and fonts follow the dictionary PDF: navy #1F3A5F for headings and numbers,
-# grey #5F6368 for notes, FRIDA logo colours (purple, orange) for links on hover and notices.
-# Arial is not free to redistribute, so the site uses Arimo (SIL Open Font License), metrically compatible with Arial.
+# Look based on the FRIDA Brandbook (V1, January 2026, La Casa de Carlota):
+#   palette Lila #6e03c6, Rosa #ff5397, Naranja #ff7204, Amarillo #ffa018, Verde #00945f;
+#   text typeface Open Sans (SIL Open Font License); full-colour logo, not distorted.
+# Text and backgrounds behind white text use Lila (contrast 8.4:1 with white, WCAG AAA).
+# Rosa, Naranja, Amarillo and Verde are below 4.5:1 on white, so they are used only for borders and
+# notices; the link hover colour is Verde darkened to #008556 (4.7:1, WCAG AA).
 # see https://github.com/nextapps-de/flexsearch#tokenizer-prefix-search for options
 tokenizer: "full" # strict, forward, reverse, full
 custom_domain: "https://frida-msca.github.io/common-dictionary/" # concept URIs start with this; pages are built under it
@@ -15,27 +18,47 @@ searchableAttributes:
   - "definition"
 ui:
   title: "FRIDA Common Dictionary" # Title is mandatory
-  logo: "frida-logo.png" # file in static/img
+  logo: "frida-logo.png" # file in static/img: full-colour FRIDA logo, placed in a square without distortion
   colors:
     skoHubWhite: "rgb(255, 255, 255)"
-    skoHubDarkColor: "rgb(31, 58, 95)"      # navy of the PDF headings and entry numbers (#1F3A5F)
-    skoHubMiddleColor: "rgb(52, 86, 130)"   # lighter navy
-    skoHubLightColor: "rgb(143, 166, 196)"  # pale navy
-    skoHubThinColor: "rgb(226, 233, 242)"   # very pale navy
-    skoHubBlackColor: "rgb(33, 33, 33)"     # body text
-    skoHubAction: "rgb(106, 0, 196)"        # FRIDA logo purple
-    skoHubNotice: "rgb(250, 114, 0)"        # FRIDA logo orange
-    skoHubDarkGrey: "rgb(95, 99, 104)"      # grey of the PDF notes and labels (#5F6368)
+    skoHubDarkColor: "rgb(110, 3, 198)"     # Lila #6e03c6: text, links, headings
+    skoHubMiddleColor: "rgb(110, 3, 198)"   # Lila #6e03c6: footer and buttons behind white text
+    skoHubLightColor: "rgb(255, 83, 151)"   # Rosa #ff5397: header button borders (decorative)
+    skoHubThinColor: "rgb(241, 230, 251)"   # very pale Lila tint
+    skoHubBlackColor: "rgb(33, 33, 33)"     # shadows
+    skoHubAction: "rgb(0, 133, 86)"         # Verde, darkened to #008556 for contrast: link hover
+    skoHubNotice: "rgb(255, 160, 24)"       # Amarillo #ffa018: notices
+    skoHubDarkGrey: "rgb(95, 99, 104)"
     skoHubMiddleGrey: "rgb(200, 200, 200)"
     skoHubLightGrey: "rgb(235, 235, 235)"
   fonts:
     regular:
-      font_family: "Arimo"
+      font_family: "Open Sans"
       font_style: "normal"
       font_weight: 400
-      name: "arimo-regular"   # files static/fonts/arimo-regular.woff2/.woff/.ttf
+      name: "opensans-regular"   # files static/fonts/opensans-regular.woff2/.woff/.ttf
     bold:
-      font_family: "Arimo"
+      font_family: "Open Sans"
       font_style: "normal"
       font_weight: 700
-      name: "arimo-bold"
+      name: "opensans-bold"
+  # Footer links, following the dictionary's front matter (authorship, citation, licence, funding).
+  # SkoHub adds a "Source" link to the GitHub repository by itself; it cannot be removed here.
+  footer:
+    links:
+      - title: "© 2026 FRIDA consortium, CC BY 4.0"
+        url: "https://creativecommons.org/licenses/by/4.0/"
+        target: "_blank"
+        rel: "license noopener noreferrer"
+      - title: "doi:10.5281/zenodo.25135080"
+        url: "https://doi.org/10.5281/zenodo.25135080"
+        target: "_blank"
+        rel: "noopener noreferrer"
+      - title: "Funded by the European Union, grant 101234780"
+        url: "https://cordis.europa.eu/project/id/101234780"
+        target: "_blank"
+        rel: "noopener noreferrer"
+      - title: "SkoHub"
+        url: "https://skohub.io"
+        target: "_blank"
+        rel: "noopener noreferrer"
