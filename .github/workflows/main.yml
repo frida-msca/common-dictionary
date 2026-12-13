@@ -130,6 +130,18 @@ jobs:
           -e GATSBY_RESPOSITORY_URL=https://github.com/$GITHUB_REPOSITORY
           skohub/skohub-vocabs-docker:latest
 
+      - name: Home page opens the dictionary
+        # SkoHub's own home page only lists the vocabularies; this repository has one, so the home page
+        # redirects to it. The vocabulary page shows the front matter (dct:description of frida.ttl).
+        run: |
+          sudo rm -f public/index.html
+          printf '%s\n' '<!doctype html>' '<html lang="en"><head><meta charset="utf-8">' \
+            '<title>FRIDA Common Dictionary</title>' \
+            '<meta http-equiv="refresh" content="0; url=dictionary/">' \
+            '<link rel="canonical" href="dictionary/"></head>' \
+            '<body><p><a href="dictionary/">FRIDA Common Dictionary</a></p></body></html>' \
+            | sudo tee public/index.html > /dev/null
+
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
         with:
