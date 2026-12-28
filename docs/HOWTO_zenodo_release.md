@@ -33,9 +33,9 @@ A version number already on Zenodo is skipped, so a release with an old tag chan
 
 ## Checking the setup without changing anything
 
-Actions > Publish release to Zenodo > Run workflow, give an existing tag, leave "dry_run" ticked.
-The log shows the latest Zenodo version, the files that would be uploaded and whether the token
-is accepted.
+Actions > Publish release to Zenodo > Run workflow, give `main` or an existing tag, leave "dry_run"
+ticked. The log shows the latest Zenodo version, whether the token is accepted and the files that
+would be uploaded (with `main` there is no release, so no PDF is found; that is expected).
 
 ## Citing
 
