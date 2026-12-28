@@ -1,0 +1,46 @@
+# Publishes a GitHub release of the FRIDA Common Dictionary as a new version of its Zenodo record
+# (concept DOI in config/zenodo_release.json). Runs when a release is published, or by hand
+# (Actions > Publish release to Zenodo > Run workflow) with dry_run to check token, record and files.
+# Needs the repository secret ZENODO_TOKEN. How-to: docs/HOWTO_zenodo_release.md
+name: Publish release to Zenodo
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.1)'
+        required: true
+      dry_run:
+        description: 'Check only, change nothing on Zenodo'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  zenodo:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Checkout the release
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Download the release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p release_assets
+          gh release download "$TAG" --dir release_assets || echo "No assets downloaded for $TAG"
+          ls -l release_assets
+
+      - name: Create the Zenodo version
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python3 scripts/publish_github_release_to_zenodo.py --tag "$TAG" --assets-dir release_assets $DRY_RUN
