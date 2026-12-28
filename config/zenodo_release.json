@@ -1,0 +1,9 @@
+{
+  "zenodo_api_url": "https://zenodo.org/api",
+  "zenodo_record_id": "25135080",
+  "concept_doi": "10.5281/zenodo.25135079",
+  "repository_files": ["frida.ttl"],
+  "required_release_asset_extensions": [".pdf"],
+  "version_tag_prefix": "v",
+  "auto_publish": false
+}
