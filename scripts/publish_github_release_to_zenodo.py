@@ -17,8 +17,9 @@ Settings are read from config/zenodo_release.json (path relative to the reposito
     auto_publish                       true: publish the new version; false: leave it as a draft to check on Zenodo
 
 Steps (Zenodo deposit API, https://developers.zenodo.org/):
-    1 find the latest published version; stop if it already has this version number
-    2 check that the token can open that version (dry run stops here)
+    1 find the latest published version
+    2 check that the token can open it; stop if that version number is already on Zenodo (dry run stops after
+      listing the files)
     3 create the new version draft (actions/newversion)
     4 remove the files copied from the previous version, upload the release assets and repository files
     5 set version and publication date, drop the previous DOI so Zenodo registers a new one
@@ -109,17 +110,22 @@ def main():
     latest_id = latest['id']
     latest_version = (latest.get('metadata') or {}).get('version', '')
     print(f'Latest published version: {latest_version} (record {latest_id}, DOI {latest.get("doi")})')
+    # 2 token check
+    call_zenodo_api('GET', f'{api}/deposit/depositions/{latest_id}', token)
+    print('Token accepted for this record.')
     if latest_version == new_version:
         print(f'Version {new_version} is already on Zenodo: nothing to do.')
         return
 
-    files = list_files_to_upload(arguments.assets_dir, config.get('repository_files', []),
-                                 config.get('required_release_asset_extensions', []))
-    print('Files for the new version: ' + ', '.join(name for name, _ in files))
-
-    # 2 token check
-    call_zenodo_api('GET', f'{api}/deposit/depositions/{latest_id}', token)
-    print('Token accepted for this record.')
+    try:
+        files = list_files_to_upload(arguments.assets_dir, config.get('repository_files', []),
+                                     config.get('required_release_asset_extensions', []))
+    except SystemExit as problem:
+        if not arguments.dry_run:
+            raise
+        print(f'Dry run: {problem}')
+        files = []
+    print('Files for the new version: ' + (', '.join(name for name, _ in files) or 'none found'))
     if arguments.dry_run:
         print(f'Dry run: version {new_version} would be created with the files above. Nothing changed.')
         return
